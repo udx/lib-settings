@@ -1,0 +1,20 @@
+name: GitHub to Bitbucket Repository Mirror
+
+permissions:
+  contents: read
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  sync-fork:
+    uses: udx/gh-workflows/.github/workflows/github_bitbucket_repository_mirror.yml@master
+    with:
+      bitbucket_workspace: 'usability-dynamics'
+      bitbucket_repo: ${{ github.event.repository.name }}
+      target_branch: ${{ github.ref_name || '' }}
+    secrets:
+      gh_token: ${{ secrets.GITHUB_TOKEN }}
+      bb_token: ${{ secrets.BITBUCKET_TOKEN }}
+      slack_webhook: ${{ secrets.SLACK_WEBHOOK_ROUTINE }}
